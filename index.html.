@@ -1,37 +1,212 @@
 
+
 <!DOCTYPE html>
 <html lang="pt">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>O Meu Primeiro Site</title>
+  <title>DOKI WORLD 🌸</title>
+
   <style>
-    body {
-      background: #171729;
-      color: white;
-      font-family: Arial, sans-serif;
-      text-align: center;
-      padding: 60px 20px;
+    * {
+      box-sizing: border-box;
     }
 
-    h1 {
-      color: #ff91c8;
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fff3f8;
+      color: #713b59;
+    }
+
+    header {
+      background: #ffc1dc;
+      padding: 22px;
+      text-align: center;
+      border-bottom: 3px solid #f49bc2;
+    }
+
+    header h1 {
+      margin: 0;
+      color: #a83e77;
+      font-size: 32px;
+    }
+
+    nav {
+      background: #ffe0ed;
+      padding: 15px;
+      text-align: center;
+    }
+
+    nav a {
+      color: #a83e77;
+      text-decoration: none;
+      margin: 10px;
+      font-weight: bold;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 45px 20px;
+    }
+
+    .hero h2 {
+      color: #d65b99;
+      font-size: 30px;
     }
 
     button {
-      background: #ff91c8;
+      background: #ed8cba;
+      color: white;
       border: none;
-      padding: 12px 24px;
-      border-radius: 12px;
+      border-radius: 20px;
+      padding: 13px 25px;
+      font-size: 16px;
       cursor: pointer;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .search {
+      width: 100%;
+      padding: 14px;
+      border: 2px solid #f2a6ca;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      font-size: 16px;
+    }
+
+    .mods {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px;
+    }
+
+    .mod {
+      background: white;
+      border: 2px solid #f8c3dc;
+      border-radius: 15px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .mod h3 {
+      color: #d65b99;
+    }
+
+    .publish {
+      text-align: center;
+      background: #ffe0ed;
+      padding: 30px 15px;
+      margin-top: 35px;
+      border-radius: 15px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #a66a88;
     }
   </style>
 </head>
+
 <body>
-  <h1>Olá, Internet! 👋</h1>
-  <p>Este é o meu primeiro site!</p>
-  <button onclick="alert('Conseguiste! 🎉')">
-    Clica aqui!
-  </button>
+
+  <header>
+    <h1>🌸 DOKI WORLD 🌸</h1>
+    <p>Your DDLC Mods Universe</p>
+  </header>
+
+  <nav>
+    <a href="#inicio">Início</a>
+    <a href="#mods">Mods</a>
+    <a href="#publicar">Publicar</a>
+  </nav>
+
+  <section class="hero" id="inicio">
+    <h2>Welcome to Doki World!</h2>
+    <p>Descobre, explora e partilha mods de Doki Doki Literature Club!</p>
+    <button onclick="document.getElementById('mods').scrollIntoView()">
+      Explorar mods 🌸
+    </button>
+  </section>
+
+  <main class="container" id="mods">
+    <h2>📚 Biblioteca de Mods</h2>
+
+    <input
+      class="search"
+      type="text"
+      id="search"
+      placeholder="🔎 Procurar mods..."
+      oninput="searchMods()"
+    >
+
+    <div class="mods" id="modList">
+
+      <div class="mod">
+        <h3>Monika After Story</h3>
+        <p>Uma experiência focada na Monika.</p>
+        <p>Personagem: Monika 💚</p>
+      </div>
+
+      <div class="mod">
+        <h3>Blue Skies</h3>
+        <p>Uma história alternativa no universo DDLC.</p>
+        <p>Várias personagens 🌸</p>
+      </div>
+
+      <div class="mod">
+        <h3>Purist Mod</h3>
+        <p>Uma nova experiência de visual novel.</p>
+        <p>Várias personagens 📖</p>
+      </div>
+
+      <div class="mod">
+        <h3>Mods da comunidade</h3>
+        <p>Descobre projetos feitos por fãs.</p>
+        <p>Em breve! ✨</p>
+      </div>
+
+    </div>
+
+    <section class="publish" id="publicar">
+      <h2>🌷 És um criador de mods?</h2>
+      <p>Gostavas de apresentar o teu projeto no Doki World?</p>
+      <p>Em breve poderás submeter o teu mod!</p>
+      <button onclick="alert('Sistema de publicação em desenvolvimento! 🌸')">
+        Publicar um mod
+      </button>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>🌸 DOKI WORLD © 2026</p>
+    <p>Um projeto de fãs para fãs.</p>
+    <p>Não é afiliado aos criadores oficiais de DDLC.</p>
+  </footer>
+
+  <script>
+    function searchMods() {
+      const search = document
+        .getElementById("search")
+        .value.toLowerCase();
+
+      const mods = document.querySelectorAll(".mod");
+
+      mods.forEach(mod => {
+        mod.style.display =
+          mod.innerText.toLowerCase().includes(search)
+            ? "block"
+            : "none";
+      });
+    }
+  </script>
+
 </body>
 </html>
