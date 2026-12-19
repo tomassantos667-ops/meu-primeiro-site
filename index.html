@@ -1,212 +1,241 @@
-
-
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-PT">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DOKI WORLD 🌸</title>
-
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #fff3f8;
-      color: #713b59;
-    }
-
-    header {
-      background: #ffc1dc;
-      padding: 22px;
-      text-align: center;
-      border-bottom: 3px solid #f49bc2;
-    }
-
-    header h1 {
-      margin: 0;
-      color: #a83e77;
-      font-size: 32px;
-    }
-
-    nav {
-      background: #ffe0ed;
-      padding: 15px;
-      text-align: center;
-    }
-
-    nav a {
-      color: #a83e77;
-      text-decoration: none;
-      margin: 10px;
-      font-weight: bold;
-    }
-
-    .hero {
-      text-align: center;
-      padding: 45px 20px;
-    }
-
-    .hero h2 {
-      color: #d65b99;
-      font-size: 30px;
-    }
-
-    button {
-      background: #ed8cba;
-      color: white;
-      border: none;
-      border-radius: 20px;
-      padding: 13px 25px;
-      font-size: 16px;
-      cursor: pointer;
-    }
-
-    .container {
-      max-width: 850px;
-      margin: auto;
-      padding: 20px;
-    }
-
-    .search {
-      width: 100%;
-      padding: 14px;
-      border: 2px solid #f2a6ca;
-      border-radius: 12px;
-      margin-bottom: 20px;
-      font-size: 16px;
-    }
-
-    .mods {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 18px;
-    }
-
-    .mod {
-      background: white;
-      border: 2px solid #f8c3dc;
-      border-radius: 15px;
-      padding: 20px;
-      text-align: center;
-    }
-
-    .mod h3 {
-      color: #d65b99;
-    }
-
-    .publish {
-      text-align: center;
-      background: #ffe0ed;
-      padding: 30px 15px;
-      margin-top: 35px;
-      border-radius: 15px;
-    }
-
-    footer {
-      text-align: center;
-      padding: 25px;
-      color: #a66a88;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5b5d5">
+<title>DOKI WORLD 🌸</title>
+<style>
+:root{--pink:#df72ad;--pink-dark:#bd4d8c;--pale:#fff0f7;--ink:#542b46;--line:#f1c5dc}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--pale);color:var(--ink)}
+header{background:#f5b5d5;text-align:center;padding:22px 12px}
+.logo{width:240px;max-width:90%;max-height:130px;object-fit:contain}
+nav{background:#df82b6;padding:14px;text-align:center;position:sticky;top:0;z-index:5}
+nav a{color:white;text-decoration:none;font-weight:bold;margin:0 12px}
+.hero{text-align:center;padding:35px 15px 20px}
+.hero h1{color:var(--pink-dark);font-size:clamp(27px,5vw,38px);margin:8px}
+.hero p{margin:8px auto;max-width:650px;line-height:1.5}
+.controls{max-width:1100px;margin:12px auto;padding:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+input,select{width:100%;padding:13px;border:2px solid #e9a1c9;border-radius:12px;background:white;color:var(--ink);font-size:15px}
+.category-wrap{max-width:1100px;margin:10px auto;padding:0 15px}
+.category-wrap h2{color:var(--pink-dark);text-align:center}
+.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.category{border:2px solid var(--line);border-radius:15px;background:white;padding:15px;text-align:left;cursor:pointer;color:var(--ink);font-weight:bold}
+.category small{display:block;font-weight:normal;margin-top:6px;line-height:1.4}
+.category[aria-pressed="true"]{border-color:var(--pink-dark);background:#ffe0ef}
+.mods{max-width:1150px;margin:auto;padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:17px}
+.mod{background:white;border:2px solid var(--line);border-radius:17px;padding:17px;text-align:center;box-shadow:0 4px 12px #e9a1c922}
+.cover{background:#fce0ef;border-radius:12px;padding:22px;font-size:36px}
+.mod h3{color:var(--pink-dark);font-size:19px;margin:14px 0 8px}
+.mod p{line-height:1.45;min-height:44px}
+.tags{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:12px 0}
+.tag{background:#fce0ef;color:#94416e;padding:5px 9px;border-radius:20px;font-size:12px}
+.mod a,.primary{display:inline-block;background:var(--pink);color:white;text-decoration:none;padding:11px 16px;border-radius:10px;font-weight:bold;margin-top:8px;border:0;cursor:pointer}
+.mod a:hover,.primary:hover{background:var(--pink-dark)}
+.notice{max-width:900px;margin:22px auto;padding:16px;background:#fff;border:1px solid var(--line);border-radius:14px;line-height:1.5}
+#noResults{text-align:center;display:none;padding:25px}
+footer{text-align:center;padding:25px;background:#f5b5d5;margin-top:30px}
+dialog{max-width:420px;border:2px solid var(--pink);border-radius:16px;color:var(--ink);padding:22px}
+dialog::backdrop{background:#32132699}
+.dialog-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.secondary{background:#eee;color:#542b46;border:0;border-radius:10px;padding:11px 15px;cursor:pointer}
+@media(max-width:500px){nav a{margin:0 7px;font-size:14px}.mods{padding:10px}}
+</style>
 </head>
-
 <body>
+<header><img src="logo.png" alt="DOKI WORLD" class="logo"></header>
+<nav>
+<a href="#">Início</a><a href="#categorias">Categorias</a><a href="#mods">Explorar mods</a>
+</nav>
+<section class="hero">
+<h1>Welcome to DOKI WORLD! 🌸</h1>
+<p>Uma biblioteca comunitária de mods de Doki Doki Literature Club. Descobre histórias, personagens e novas aventuras.</p>
+</section>
 
-  <header>
-    <h1>🌸 DOKI WORLD 🌸</h1>
-    <p>Your DDLC Mods Universe</p>
-  </header>
+<section class="category-wrap" id="categorias">
+<h2>Explorar por categoria</h2>
+<div class="categories">
+<button class="category" data-category="all" aria-pressed="true">🌸 Todos os mods<small>Ver a biblioteca completa.</small></button>
+<button class="category" data-category="leve" aria-pressed="false">🌷 Mods leves<small>Comédia, encontros, amizade e histórias descontraídas.</small></button>
+<button class="category" data-category="suspense" aria-pressed="false">🌙 Drama e suspense<small>Histórias com tensão ou momentos emocionais. Lê os avisos.</small></button>
+<button class="category" data-category="pesado" aria-pressed="false">⚠️ Conteúdo pesado<small>Ainda sem mods aprovados nesta categoria.</small></button>
+</div>
+</section>
 
-  <nav>
-    <a href="#inicio">Início</a>
-    <a href="#mods">Mods</a>
-    <a href="#publicar">Publicar</a>
-  </nav>
+<section class="controls">
+<input id="search" type="search" placeholder="🔎 Procurar um mod..." aria-label="Procurar mods">
+<select id="character" aria-label="Filtrar por personagem">
+<option value="">Todas as personagens</option><option value="monika">Monika</option><option value="natsuki">Natsuki</option><option value="sayori">Sayori</option><option value="yuri">Yuri</option><option value="all">Várias personagens</option>
+</select>
+<select id="platform" aria-label="Filtrar por plataforma">
+<option value="">Todas as plataformas</option><option value="pc">PC</option><option value="android">Android</option><option value="browser">Navegador</option><option value="multi">Várias plataformas</option>
+</select>
+</section>
 
-  <section class="hero" id="inicio">
-    <h2>Welcome to Doki World!</h2>
-    <p>Descobre, explora e partilha mods de Doki Doki Literature Club!</p>
-    <button onclick="document.getElementById('mods').scrollIntoView()">
-      Explorar mods 🌸
-    </button>
-  </section>
+<main class="mods" id="mods">
+<article class="mod" data-category="leve" data-characters="monika" data-platforms="pc">
+<div class="cover">💚</div><h3>Monika After Story</h3><p>Uma experiência de companhia e eventos centrados na Monika.</p>
+<div class="tags"><span class="tag">Monika</span><span class="tag">PC</span><span class="tag">Gratuito</span></div>
+<a href="https://www.monikaafterstory.com/" target="_blank" rel="noopener noreferrer">Página do projeto</a>
+</article>
 
-  <main class="container" id="mods">
-    <h2>📚 Biblioteca de Mods</h2>
+<article class="mod" data-category="leve" data-characters="natsuki" data-platforms="pc">
+<div class="cover">🌸</div><h3>Just Natsuki</h3><p>Projeto dedicado à Natsuki, com versões publicadas pela equipa.</p>
+<div class="tags"><span class="tag">Natsuki</span><span class="tag">PC</span><span class="tag">Gratuito</span></div>
+<a href="https://github.com/Just-Natsuki-Team/NatsukiModDev/releases" target="_blank" rel="noopener noreferrer">Ver versões</a>
+</article>
 
-    <input
-      class="search"
-      type="text"
-      id="search"
-      placeholder="🔎 Procurar mods..."
-      oninput="searchMods()"
-    >
+<article class="mod" data-category="leve" data-characters="all" data-platforms="multi">
+<div class="cover">📖</div><h3>Doki Doki Second Draft</h3><p>Uma história alternativa ao longo de um ano no clube. Tem notas sobre alguns momentos emocionais.</p>
+<div class="tags"><span class="tag">Várias personagens</span><span class="tag">PC / Android / Mac / Linux</span><span class="tag">Gratuito</span></div>
+<a href="https://aoi-doki.github.io/ddsd/" target="_blank" rel="noopener noreferrer">Site do criador</a>
+</article>
 
-    <div class="mods" id="modList">
+<article class="mod" data-category="leve" data-characters="all" data-platforms="pc">
+<div class="cover">💗</div><h3>Purist</h3><p>Uma visual novel com rotas dedicadas às personagens.</p>
+<div class="tags"><span class="tag">Várias personagens</span><span class="tag">PC</span><span class="tag">Download no catálogo</span></div>
+<a href="https://ddmc.site/pages/mods/standard/purist" target="_blank" rel="noopener noreferrer">Página e download</a>
+</article>
 
-      <div class="mod">
-        <h3>Monika After Story</h3>
-        <p>Uma experiência focada na Monika.</p>
-        <p>Personagem: Monika 💚</p>
-      </div>
+<article class="mod" data-category="leve" data-characters="sayori" data-platforms="pc">
+<div class="cover">⭐</div><h3>Doki Doki Starry-Eyed</h3><p>Uma história curta e descontraída com Sayori e o clube.</p>
+<div class="tags"><span class="tag">Sayori</span><span class="tag">PC</span><span class="tag">Download no catálogo</span></div>
+<a href="https://ddmc.site/pages/mods/standard/dokidokistarryeyed" target="_blank" rel="noopener noreferrer">Página e download</a>
+</article>
 
-      <div class="mod">
-        <h3>Blue Skies</h3>
-        <p>Uma história alternativa no universo DDLC.</p>
-        <p>Várias personagens 🌸</p>
-      </div>
+<article class="mod" data-category="leve" data-characters="sayori" data-platforms="pc">
+<div class="cover">☀️</div><h3>Doki Doki Sayori Date!</h3><p>Uma pequena história sobre um encontro com Sayori.</p>
+<div class="tags"><span class="tag">Sayori</span><span class="tag">PC</span><span class="tag">Download no catálogo</span></div>
+<a href="https://ddmc.site/pages/mods/standard/dokidokisayoridate" target="_blank" rel="noopener noreferrer">Página e download</a>
+</article>
 
-      <div class="mod">
-        <h3>Purist Mod</h3>
-        <p>Uma nova experiência de visual novel.</p>
-        <p>Várias personagens 📖</p>
-      </div>
+<article class="mod" data-category="leve" data-characters="all" data-platforms="multi">
+<div class="cover">🎭</div><h3>Doki Doki Cliche Club</h3><p>Uma comédia que brinca com os clichés das visual novels.</p>
+<div class="tags"><span class="tag">Várias personagens</span><span class="tag">PC / Android</span><span class="tag">Download no catálogo</span></div>
+<a href="https://ddmc.site/pages/mods/standard/dokidokiclicheclub" target="_blank" rel="noopener noreferrer">Página e download</a>
+</article>
 
-      <div class="mod">
-        <h3>Mods da comunidade</h3>
-        <p>Descobre projetos feitos por fãs.</p>
-        <p>Em breve! ✨</p>
-      </div>
+<article class="mod" data-category="leve" data-characters="all" data-platforms="pc">
+<div class="cover">💌</div><h3>Your Girlfriend Really Loves You!</h3><p>Uma pequena história romântica e descontraída.</p>
+<div class="tags"><span class="tag">Personagem original</span><span class="tag">PC</span><span class="tag">Download no catálogo</span></div>
+<a href="https://ddmc.site/pages/mods/standard/dokidokiyourgirlfriendreallylovesyou" target="_blank" rel="noopener noreferrer">Página e download</a>
+</article>
 
-    </div>
+<article class="mod" data-category="leve" data-characters="sayori" data-platforms="pc">
+<div class="cover">💝</div><h3>Cinnamon Valentine</h3><p>Uma história curta de Dia dos Namorados com Sayori.</p>
+<div class="tags"><span class="tag">Sayori</span><span class="tag">PC</span><span class="tag">Download no catálogo</span></div>
+<a href="https://ddmc.site/pages/mods/standard/cinnamonvalentine" target="_blank" rel="noopener noreferrer">Página e download</a>
+</article>
 
-    <section class="publish" id="publicar">
-      <h2>🌷 És um criador de mods?</h2>
-      <p>Gostavas de apresentar o teu projeto no Doki World?</p>
-      <p>Em breve poderás submeter o teu mod!</p>
-      <button onclick="alert('Sistema de publicação em desenvolvimento! 🌸')">
-        Publicar um mod
-      </button>
-    </section>
+<article class="mod" data-category="leve" data-characters="monika" data-platforms="pc">
+<div class="cover">🎄</div><h3>Doki Doki Christmas with Monika</h3><p>Uma pequena festa de Natal organizada pela Monika.</p>
+<div class="tags"><span class="tag">Monika</span><span class="tag">PC</span><span class="tag">Download no catálogo</span></div>
+<a href="https://ddmc.site/pages/mods/standard/dokidokichristmaswithmonika" target="_blank" rel="noopener noreferrer">Página e download</a>
+</article>
 
-  </main>
+<article class="mod" data-category="leve" data-characters="all" data-platforms="pc">
+<div class="cover">🎓</div><h3>Doki Doki College Club</h3><p>Uma aventura curta com foco na comédia.</p>
+<div class="tags"><span class="tag">Várias personagens</span><span class="tag">PC</span><span class="tag">Download no catálogo</span></div>
+<a href="https://ddmc.site/pages/mods/standard/dokidokicollegeclub" target="_blank" rel="noopener noreferrer">Página e download</a>
+</article>
 
-  <footer>
-    <p>🌸 DOKI WORLD © 2026</p>
-    <p>Um projeto de fãs para fãs.</p>
-    <p>Não é afiliado aos criadores oficiais de DDLC.</p>
-  </footer>
+<article class="mod" data-category="leve" data-characters="all" data-platforms="pc">
+<div class="cover">🏖️</div><h3>Doki Doki Summertime</h3><p>Uma aventura de verão com as quatro personagens.</p>
+<div class="tags"><span class="tag">Várias personagens</span><span class="tag">PC</span><span class="tag">Download no catálogo</span></div>
+<a href="https://ddmc.site/pages/mods/standard/dokidokisummertime" target="_blank" rel="noopener noreferrer">Página e download</a>
+</article>
 
-  <script>
-    function searchMods() {
-      const search = document
-        .getElementById("search")
-        .value.toLowerCase();
+<article class="mod" data-category="leve" data-characters="all" data-platforms="pc">
+<div class="cover">🍂</div><h3>The Blue Seas: Thanksgiving Edition</h3><p>Uma história curta de celebração com os amigos.</p>
+<div class="tags"><span class="tag">Várias personagens</span><span class="tag">PC</span><span class="tag">Download no catálogo</span></div>
+<a href="https://ddmc.site/pages/mods/standard/dokidokitheblueseasthanksgivingedition" target="_blank" rel="noopener noreferrer">Página e download</a>
+</article>
 
-      const mods = document.querySelectorAll(".mod");
+<article class="mod" data-category="leve" data-characters="all" data-platforms="pc">
+<div class="cover">🐶</div><h3>A Dog Story</h3><p>Uma história cómica sobre o clube e um cão muito especial.</p>
+<div class="tags"><span class="tag">Várias personagens</span><span class="tag">PC</span><span class="tag">Download no catálogo</span></div>
+<a href="https://ddmc.site/pages/mods/standard/ddbaodttlntatlctthiadogstory" target="_blank" rel="noopener noreferrer">Página e download</a>
+</article>
 
-      mods.forEach(mod => {
-        mod.style.display =
-          mod.innerText.toLowerCase().includes(search)
-            ? "block"
-            : "none";
-      });
+<article class="mod" data-category="suspense" data-characters="natsuki" data-platforms="browser">
+<div class="cover">🌸</div><h3>Natsuki After Story</h3><p>Uma experiência de navegador feita pela comunidade. Confirma os avisos e as atualizações do projeto.</p>
+<div class="tags"><span class="tag">Natsuki</span><span class="tag">Navegador</span><span class="tag">Projeto gratuito</span></div>
+<a href="https://github.com/hey-essie/Natsuki-After-Story" target="_blank" rel="noopener noreferrer">Projeto e jogo</a>
+</article>
+</main>
+
+<p id="noResults">Não foram encontrados mods com esses filtros. 🌸</p>
+
+<section class="notice">
+<strong>🌸 Sobre os downloads</strong>
+<p>Os mods são projetos independentes. As páginas do catálogo apresentam opções de download, mas o DOKI WORLD não aloja nem analisa os ficheiros. Confirma sempre o autor, os requisitos e os avisos na página original. Não usamos espelhos de MediaFire sem confirmação do criador.</p>
+<p>O jogo original DDLC é gratuito, mas contém temas de terror e não é adequado a crianças. Consulta a classificação e os avisos oficiais antes de jogar.</p>
+<p><a href="https://teamsalvato.itch.io/ddlc" target="_blank" rel="noopener noreferrer">Página oficial do DDLC</a></p>
+</section>
+
+<footer><p>🌸 DOKI WORLD 🌸</p><p>A world full of stories.</p></footer>
+
+<dialog id="warning">
+<h3>🌙 Aviso antes de abrir</h3>
+<p>Este projeto pode incluir suspense ou momentos emocionais. Lê os avisos de conteúdo na página do criador antes de continuar.</p>
+<div class="dialog-actions">
+<button class="secondary" id="cancelWarning">Voltar</button>
+<button class="primary" id="continueWarning">Continuar</button>
+</div>
+</dialog>
+
+<script>
+const search = document.getElementById('search');
+const character = document.getElementById('character');
+const platform = document.getElementById('platform');
+const noResults = document.getElementById('noResults');
+let activeCategory = 'all';
+let pendingLink = null;
+
+function filterMods(){
+  let visible = 0;
+  document.querySelectorAll('.mod').forEach(mod=>{
+    const text = mod.innerText.toLowerCase();
+    const chars = mod.dataset.characters.split(' ');
+    const platforms = mod.dataset.platforms.split(' ');
+    const ok = text.includes(search.value.toLowerCase()) &&
+      (activeCategory === 'all' || mod.dataset.category === activeCategory) &&
+      (!character.value || chars.includes(character.value)) &&
+      (!platform.value || platforms.includes(platform.value));
+    mod.hidden = !ok;
+    if(ok) visible++;
+  });
+  noResults.style.display = visible ? 'none' : 'block';
+}
+[search,character,platform].forEach(el=>el.addEventListener('input',filterMods));
+document.querySelectorAll('.category').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    activeCategory = btn.dataset.category;
+    document.querySelectorAll('.category').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+    filterMods();
+    document.getElementById('mods').scrollIntoView({behavior:'smooth'});
+  });
+});
+const warning = document.getElementById('warning');
+document.querySelectorAll('.mod a').forEach(link=>{
+  link.addEventListener('click',event=>{
+    const card = link.closest('.mod');
+    if(card.dataset.category === 'suspense'){
+      event.preventDefault();
+      pendingLink = link.href;
+      warning.showModal();
     }
-  </script>
-
+  });
+});
+document.getElementById('cancelWarning').addEventListener('click',()=>{
+  pendingLink=null; warning.close();
+});
+document.getElementById('continueWarning').addEventListener('click',()=>{
+  if(pendingLink) window.open(pendingLink,'_blank','noopener');
+  pendingLink=null; warning.close();
+});
+filterMods();
+</script>
 </body>
 </html>
