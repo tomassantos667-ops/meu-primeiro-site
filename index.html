@@ -1,268 +1,253 @@
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f5b5d5">
-<title>DOKI WORLD 🌸</title>
-<style>
-:root{--pink:#df72ad;--pink-dark:#bd4d8c;--pale:#fff0f7;--ink:#542b46;--line:#f1c5dc}
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:var(--pale);color:var(--ink)}
-header{background:#f5b5d5;text-align:center;padding:22px 12px}
-.logo{width:240px;max-width:90%;max-height:130px;object-fit:contain}
-nav{background:#df82b6;padding:14px;text-align:center;position:sticky;top:0;z-index:5}
-nav a{color:white;text-decoration:none;font-weight:bold;margin:0 12px}
-.hero{text-align:center;padding:35px 15px 20px}
-.hero h1{color:var(--pink-dark);font-size:clamp(27px,5vw,38px);margin:8px}
-.hero p{margin:8px auto;max-width:650px;line-height:1.5}
-.controls{max-width:1100px;margin:12px auto;padding:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
-input,select{width:100%;padding:13px;border:2px solid #e9a1c9;border-radius:12px;background:white;color:var(--ink);font-size:15px}
-.category-wrap{max-width:1100px;margin:10px auto;padding:0 15px}
-.category-wrap h2{color:var(--pink-dark);text-align:center}
-.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.category{border:2px solid var(--line);border-radius:15px;background:white;padding:15px;text-align:left;cursor:pointer;color:var(--ink);font-weight:bold}
-.category small{display:block;font-weight:normal;margin-top:6px;line-height:1.4}
-.category[aria-pressed="true"]{border-color:var(--pink-dark);background:#ffe0ef}
-.mods{max-width:1150px;margin:auto;padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:17px}
-.mod{background:white;border:2px solid var(--line);border-radius:17px;padding:17px;text-align:center;box-shadow:0 4px 12px #e9a1c922}
-.cover{background:#fce0ef;border-radius:12px;padding:22px;font-size:36px}
-.mod h3{color:var(--pink-dark);font-size:19px;margin:14px 0 8px}
-.mod p{line-height:1.45;min-height:44px}
-.tags{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:12px 0}
-.tag{background:#fce0ef;color:#94416e;padding:5px 9px;border-radius:20px;font-size:12px}
-.mod a,.primary{display:inline-block;background:var(--pink);color:white;text-decoration:none;padding:11px 16px;border-radius:10px;font-weight:bold;margin-top:8px;border:0;cursor:pointer}
-.mod a:hover,.primary:hover{background:var(--pink-dark)}
-.notice{max-width:900px;margin:22px auto;padding:16px;background:#fff;border:1px solid var(--line);border-radius:14px;line-height:1.5}
-#noResults{text-align:center;display:none;padding:25px}
-footer{text-align:center;padding:25px;background:#f5b5d5;margin-top:30px}
-dialog{max-width:420px;border:2px solid var(--pink);border-radius:16px;color:var(--ink);padding:22px}
-dialog::backdrop{background:#32132699}
-.dialog-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
-.secondary{background:#eee;color:#542b46;border:0;border-radius:10px;padding:11px 15px;cursor:pointer}
-@media(max-width:500px){nav a{margin:0 7px;font-size:14px}.mods{padding:10px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7c5df">
+  <title>DOKI WORLD — A World Full of Stories</title>
+  <style>
+    :root {
+      --pink:#f5a9cc; --pink-dark:#c64f8b; --pink-light:#fff0f7;
+      --ink:#57364b; --muted:#896b7d; --white:#fffafd; --line:#f1cadd;
+      --shadow:0 12px 35px rgba(139,65,105,.12);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:linear-gradient(180deg,#fff7fb,#fffafd 45%,#fff4f9);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+    button,input,select{font:inherit}
+    a{color:inherit}
+    header{position:sticky;top:0;z-index:20;background:rgba(255,250,253,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .nav{max-width:1120px;margin:auto;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+    .logo{font-weight:900;letter-spacing:1px;color:var(--pink-dark);font-size:1.2rem;text-decoration:none}
+    nav{display:flex;gap:16px;flex-wrap:wrap}
+    nav a{text-decoration:none;font-size:.94rem;font-weight:700;color:var(--muted)}
+    nav a:hover{color:var(--pink-dark)}
+    .hero{max-width:1120px;margin:32px auto 20px;padding:48px 25px;border:1px solid var(--line);border-radius:28px;background:radial-gradient(circle at 85% 20%,#ffe1ef,transparent 30%),linear-gradient(135deg,#fff0f7,#fffafd);box-shadow:var(--shadow);text-align:center}
+    .hero .flower{font-size:2rem}
+    h1{font-size:clamp(2rem,6vw,3.7rem);margin:8px 0;color:#b94380;letter-spacing:1px}
+    .hero p{max-width:650px;margin:0 auto 22px;color:var(--muted);line-height:1.7}
+    .cta,.primary{display:inline-block;background:var(--pink-dark);color:white;text-decoration:none;border:0;border-radius:999px;padding:12px 22px;font-weight:800;cursor:pointer}
+    main{max-width:1120px;margin:0 auto;padding:10px 20px 55px}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;flex-wrap:wrap;margin:25px 0 15px}
+    h2{color:#b94380;margin:0 0 5px;font-size:1.55rem}
+    .sub{color:var(--muted);margin:0;font-size:.94rem}
+    .filters{background:white;border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow);display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+    input,select{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:12px;background:#fffafd;color:var(--ink);outline:none}
+    input:focus,select:focus{border-color:var(--pink-dark);box-shadow:0 0 0 3px #f8d7e8}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0 20px}
+    .chip{border:1px solid var(--line);background:white;color:var(--muted);border-radius:999px;padding:9px 14px;font-weight:750;cursor:pointer}
+    .chip.active,.chip:hover{background:#f9d5e7;color:#9f326b;border-color:#eaa4c7}
+    .notice{border:1px solid #e8c6da;background:#fff6fa;border-radius:16px;padding:13px 15px;color:#78536a;font-size:.9rem;line-height:1.55;margin:15px 0}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .card{background:white;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:255px}
+    .card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .emoji{font-size:1.65rem}
+    .tag{font-size:.72rem;font-weight:800;border-radius:999px;padding:5px 9px;background:#fce5f0;color:#a33d73}
+    .tag.dark{background:#eee5f2;color:#684c75}
+    .card h3{margin:12px 0 7px;color:#a83c75}
+    .card p{margin:0 0 12px;color:var(--muted);font-size:.91rem;line-height:1.55}
+    .meta{font-size:.78rem;color:#92788a;margin-top:auto;padding:8px 0}
+    .card a{display:inline-block;text-align:center;text-decoration:none;background:#f8d8e8;color:#963567;border-radius:11px;padding:10px 12px;font-weight:800}
+    .card a:hover{background:#f2bfd8}
+    .empty{grid-column:1/-1;text-align:center;padding:35px;background:white;border:1px dashed var(--line);border-radius:18px;color:var(--muted)}
+    .publish{margin-top:42px;padding:25px;border-radius:22px;background:#fff0f7;border:1px solid var(--line)}
+    footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid var(--line);font-weight:700}
+    .overlay{position:fixed;inset:0;background:rgba(37,18,32,.68);display:flex;align-items:center;justify-content:center;padding:18px;z-index:99}
+    .popup{max-width:410px;width:100%;background:#fff5fa;border:2px solid #efb3d0;border-radius:23px;padding:25px;text-align:center;box-shadow:0 20px 60px #32142655}
+    .popup h2{margin-bottom:10px}
+    .popup p{color:var(--muted);line-height:1.6}
+    .popup button{background:var(--pink-dark);color:white;border:0;border-radius:12px;padding:12px 20px;font-weight:850;cursor:pointer}
+    @media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}}
+    @media(max-width:540px){.nav{align-items:flex-start;flex-direction:column}.hero{margin:18px 12px;padding:35px 18px}.grid{grid-template-columns:1fr}.filters{grid-template-columns:1fr}.filters input{grid-column:auto}main{padding-left:14px;padding-right:14px}}
+  </style>
 </head>
 <body>
-<header><img src="logo.png" alt="DOKI WORLD" class="logo"></header>
-<nav>
-<a href="#">Início</a><a href="#categorias">Categorias</a><a href="#mods">Explorar mods</a>
-</nav>
-<section class="hero">
-<h1>Welcome to DOKI WORLD! 🌸</h1>
-<p>Uma biblioteca comunitária de mods de Doki Doki Literature Club. Descobre histórias, personagens e novas aventuras.</p>
-</section>
+  <header>
+    <div class="nav">
+      <a class="logo" href="#inicio">🌸 DOKI WORLD</a>
+      <nav aria-label="Navegação principal">
+        <a href="#inicio">Início</a><a href="#mods">Mods</a><a href="#publicar">Publicar</a>
+      </nav>
+    </div>
+  </header>
 
-<section class="category-wrap" id="categorias">
-<h2>Explorar por categoria</h2>
-<div class="categories">
-<button class="category" data-category="all" aria-pressed="true">🌸 Todos os mods<small>Ver a biblioteca completa.</small></button>
-<button class="category" data-category="leve" aria-pressed="false">🌷 Mods leves<small>Comédia, encontros, amizade e histórias descontraídas.</small></button>
-<button class="category" data-category="suspense" aria-pressed="false">🌙 Drama e suspense<small>Histórias com tensão ou momentos emocionais. Lê os avisos.</small></button>
-<button class="category" data-category="pesado" aria-pressed="false">⚠️ Conteúdo pesado<small>Ainda sem mods aprovados nesta categoria.</small></button>
-</div>
-</section>
+  <section class="hero" id="inicio">
+    <div class="flower">🌸 💗 🌸</div>
+    <h1>DOKI WORLD</h1>
+    <p>Entra no mundo dos mods de Doki Doki Literature Club! Descobre novas histórias, escolhe a tua personagem favorita e encontra a tua próxima aventura.</p>
+    <a class="cta" href="#mods">Explorar mods</a>
+  </section>
 
-<section class="controls">
-<input id="search" type="search" placeholder="🔎 Procurar um mod..." aria-label="Procurar mods">
-<select id="character" aria-label="Filtrar por personagem">
-<option value="">Todas as personagens</option><option value="monika">Monika</option><option value="natsuki">Natsuki</option><option value="sayori">Sayori</option><option value="yuri">Yuri</option><option value="all">Várias personagens</option>
-</select>
-<select id="platform" aria-label="Filtrar por plataforma">
-<option value="">Todas as plataformas</option><option value="pc">PC</option><option value="android">Android</option><option value="browser">Navegador</option><option value="multi">Várias plataformas</option>
-</select>
-</section>
+  <main>
+    <section id="mods">
+      <div class="section-head">
+        <div><h2>📚 Biblioteca de Mods</h2><p class="sub">Pesquisa e filtra as histórias do clube.</p></div>
+        <span class="sub" id="count"></span>
+      </div>
 
-<main class="mods" id="mods">
-<article class="mod" data-category="leve" data-characters="monika" data-platforms="pc">
-<div class="cover">💚</div><h3>Monika After Story</h3><p>Uma experiência de companhia e eventos centrados na Monika.</p>
-<div class="tags"><span class="tag">Monika</span><span class="tag">PC</span><span class="tag">Gratuito</span></div>
-<a href="https://www.monikaafterstory.com/" target="_blank" rel="noopener noreferrer">Página do projeto</a>
-</article>
+      <div class="filters">
+        <input id="search" type="search" placeholder="🔎 Pesquisar um mod..." aria-label="Pesquisar mods">
+        <select id="character" aria-label="Filtrar por personagem">
+          <option value="all">Todas as personagens</option>
+          <option value="Monika">Monika</option><option value="Sayori">Sayori</option>
+          <option value="Natsuki">Natsuki</option><option value="Yuri">Yuri</option>
+          <option value="Todas">Todas as Dokis</option>
+        </select>
+        <select id="platform" aria-label="Filtrar por plataforma">
+          <option value="all">Todas as plataformas</option><option value="PC">PC</option>
+          <option value="Android">Android</option><option value="Mac">Mac</option>
+          <option value="Linux">Linux</option>
+        </select>
+      </div>
 
-<article class="mod" data-category="leve" data-characters="natsuki" data-platforms="pc">
-<div class="cover">🌸</div><h3>Just Natsuki</h3><p>Projeto dedicado à Natsuki, com versões publicadas pela equipa.</p>
-<div class="tags"><span class="tag">Natsuki</span><span class="tag">PC</span><span class="tag">Gratuito</span></div>
-<a href="https://github.com/Just-Natsuki-Team/NatsukiModDev/releases" target="_blank" rel="noopener noreferrer">Ver versões</a>
-</article>
+      <div class="chips" id="categories">
+        <button class="chip active" data-category="all">✨ Todos</button>
+        <button class="chip" data-category="Leve">🌸 Conteúdo leve</button>
+        <button class="chip" data-category="Suspense">🌙 Suspense</button>
+        <button class="chip" data-category="Pesado">🌑 Conteúdo pesado</button>
+      </div>
 
-<article class="mod" data-category="leve" data-characters="all" data-platforms="multi">
-<div class="cover">📖</div><h3>Doki Doki Second Draft</h3><p>Uma história alternativa ao longo de um ano no clube. Tem notas sobre alguns momentos emocionais.</p>
-<div class="tags"><span class="tag">Várias personagens</span><span class="tag">PC / Android / Mac / Linux</span><span class="tag">Gratuito</span></div>
-<a href="https://aoi-doki.github.io/ddsd/" target="_blank" rel="noopener noreferrer">Site do criador</a>
-</article>
+      <div class="notice">
+        <strong>Antes de descarregar:</strong> confirma sempre a descrição, os avisos de conteúdo e os requisitos na página do criador. Os mods são projetos de fãs e podem exigir uma cópia limpa do DDLC.
+      </div>
 
-<article class="mod" data-category="leve" data-characters="all" data-platforms="pc">
-<div class="cover">💗</div><h3>Purist</h3><p>Uma visual novel com rotas dedicadas às personagens.</p>
-<div class="tags"><span class="tag">Várias personagens</span><span class="tag">PC</span><span class="tag">Download no catálogo</span></div>
-<a href="https://ddmc.site/pages/mods/standard/purist" target="_blank" rel="noopener noreferrer">Página e download</a>
-</article>
+      <div class="grid" id="modGrid" aria-live="polite"></div>
+    </section>
 
-<article class="mod" data-category="leve" data-characters="sayori" data-platforms="pc">
-<div class="cover">⭐</div><h3>Doki Doki Starry-Eyed</h3><p>Uma história curta e descontraída com Sayori e o clube.</p>
-<div class="tags"><span class="tag">Sayori</span><span class="tag">PC</span><span class="tag">Download no catálogo</span></div>
-<a href="https://ddmc.site/pages/mods/standard/dokidokistarryeyed" target="_blank" rel="noopener noreferrer">Página e download</a>
-</article>
+    <section class="publish" id="publicar">
+      <h2>💌 Queres sugerir um mod?</h2>
+      <p class="sub">Envia o nome e o link oficial do criador para podermos verificar a compatibilidade, o preço e os avisos de conteúdo antes de o adicionar.</p>
+      <a class="cta" href="mailto:dokiworld@example.com?subject=Sugest%C3%A3o%20de%20mod">Sugerir um mod</a>
+      <p class="sub" style="margin-top:10px">Nota: este endereço é apenas um exemplo. Substitui-o pelo teu contacto antes de publicares o site.</p>
+    </section>
+  </main>
 
-<article class="mod" data-category="leve" data-characters="sayori" data-platforms="pc">
-<div class="cover">☀️</div><h3>Doki Doki Sayori Date!</h3><p>Uma pequena história sobre um encontro com Sayori.</p>
-<div class="tags"><span class="tag">Sayori</span><span class="tag">PC</span><span class="tag">Download no catálogo</span></div>
-<a href="https://ddmc.site/pages/mods/standard/dokidokisayoridate" target="_blank" rel="noopener noreferrer">Página e download</a>
-</article>
+  <footer>🌸 DOKI WORLD — A World Full of Stories 🌸</footer>
 
-<article class="mod" data-category="leve" data-characters="all" data-platforms="multi">
-<div class="cover">🎭</div><h3>Doki Doki Cliche Club</h3><p>Uma comédia que brinca com os clichés das visual novels.</p>
-<div class="tags"><span class="tag">Várias personagens</span><span class="tag">PC / Android</span><span class="tag">Download no catálogo</span></div>
-<a href="https://ddmc.site/pages/mods/standard/dokidokiclicheclub" target="_blank" rel="noopener noreferrer">Página e download</a>
-</article>
-
-<article class="mod" data-category="leve" data-characters="all" data-platforms="pc">
-<div class="cover">💌</div><h3>Your Girlfriend Really Loves You!</h3><p>Uma pequena história romântica e descontraída.</p>
-<div class="tags"><span class="tag">Personagem original</span><span class="tag">PC</span><span class="tag">Download no catálogo</span></div>
-<a href="https://ddmc.site/pages/mods/standard/dokidokiyourgirlfriendreallylovesyou" target="_blank" rel="noopener noreferrer">Página e download</a>
-</article>
-
-<article class="mod" data-category="leve" data-characters="sayori" data-platforms="pc">
-<div class="cover">💝</div><h3>Cinnamon Valentine</h3><p>Uma história curta de Dia dos Namorados com Sayori.</p>
-<div class="tags"><span class="tag">Sayori</span><span class="tag">PC</span><span class="tag">Download no catálogo</span></div>
-<a href="https://ddmc.site/pages/mods/standard/cinnamonvalentine" target="_blank" rel="noopener noreferrer">Página e download</a>
-</article>
-
-<article class="mod" data-category="leve" data-characters="monika" data-platforms="pc">
-<div class="cover">🎄</div><h3>Doki Doki Christmas with Monika</h3><p>Uma pequena festa de Natal organizada pela Monika.</p>
-<div class="tags"><span class="tag">Monika</span><span class="tag">PC</span><span class="tag">Download no catálogo</span></div>
-<a href="https://ddmc.site/pages/mods/standard/dokidokichristmaswithmonika" target="_blank" rel="noopener noreferrer">Página e download</a>
-</article>
-
-<article class="mod" data-category="leve" data-characters="all" data-platforms="pc">
-<div class="cover">🎓</div><h3>Doki Doki College Club</h3><p>Uma aventura curta com foco na comédia.</p>
-<div class="tags"><span class="tag">Várias personagens</span><span class="tag">PC</span><span class="tag">Download no catálogo</span></div>
-<a href="https://ddmc.site/pages/mods/standard/dokidokicollegeclub" target="_blank" rel="noopener noreferrer">Página e download</a>
-</article>
-
-<article class="mod" data-category="leve" data-characters="all" data-platforms="pc">
-<div class="cover">🏖️</div><h3>Doki Doki Summertime</h3><p>Uma aventura de verão com as quatro personagens.</p>
-<div class="tags"><span class="tag">Várias personagens</span><span class="tag">PC</span><span class="tag">Download no catálogo</span></div>
-<a href="https://ddmc.site/pages/mods/standard/dokidokisummertime" target="_blank" rel="noopener noreferrer">Página e download</a>
-</article>
-
-<article class="mod" data-category="leve" data-characters="all" data-platforms="pc">
-<div class="cover">🍂</div><h3>The Blue Seas: Thanksgiving Edition</h3><p>Uma história curta de celebração com os amigos.</p>
-<div class="tags"><span class="tag">Várias personagens</span><span class="tag">PC</span><span class="tag">Download no catálogo</span></div>
-<a href="https://ddmc.site/pages/mods/standard/dokidokitheblueseasthanksgivingedition" target="_blank" rel="noopener noreferrer">Página e download</a>
-</article>
-
-<article class="mod" data-category="leve" data-characters="all" data-platforms="pc">
-<div class="cover">🐶</div><h3>A Dog Story</h3><p>Uma história cómica sobre o clube e um cão muito especial.</p>
-<div class="tags"><span class="tag">Várias personagens</span><span class="tag">PC</span><span class="tag">Download no catálogo</span></div>
-<a href="https://ddmc.site/pages/mods/standard/ddbaodttlntatlctthiadogstory" target="_blank" rel="noopener noreferrer">Página e download</a>
-</article>
-
-<article class="mod" data-category="suspense" data-characters="natsuki" data-platforms="browser">
-<div class="cover">🌸</div><h3>Natsuki After Story</h3><p>Uma experiência de navegador feita pela comunidade. Confirma os avisos e as atualizações do projeto.</p>
-<div class="tags"><span class="tag">Natsuki</span><span class="tag">Navegador</span><span class="tag">Projeto gratuito</span></div>
-<a href="https://github.com/hey-essie/Natsuki-After-Story" target="_blank" rel="noopener noreferrer">Projeto e jogo</a>
-</article>
-</main>
-
-<p id="noResults">Não foram encontrados mods com esses filtros. 🌸</p>
-
-<section class="notice">
-<strong>🌸 Sobre os downloads</strong>
-<p>Os mods são projetos independentes. As páginas do catálogo apresentam opções de download, mas o DOKI WORLD não aloja nem analisa os ficheiros. Confirma sempre o autor, os requisitos e os avisos na página original. Não usamos espelhos de MediaFire sem confirmação do criador.</p>
-<p>O jogo original DDLC é gratuito, mas contém temas de terror e não é adequado a crianças. Consulta a classificação e os avisos oficiais antes de jogar.</p>
-<p><a href="https://teamsalvato.itch.io/ddlc" target="_blank" rel="noopener noreferrer">Página oficial do DDLC</a></p>
-</section>
-
-<footer><p>🌸 DOKI WORLD 🌸</p><p>A world full of stories.</p></footer>
-
-<dialog id="warning">
-<h3>🌙 Aviso antes de abrir</h3>
-<p>Este projeto pode incluir suspense ou momentos emocionais. Lê os avisos de conteúdo na página do criador antes de continuar.</p>
-<div class="dialog-actions">
-<button class="secondary" id="cancelWarning">Voltar</button>
-<button class="primary" id="continueWarning">Continuar</button>
-</div>
-</dialog>
-
-<script>
-const search = document.getElementById('search');
-const character = document.getElementById('character');
-const platform = document.getElementById('platform');
-const noResults = document.getElementById('noResults');
-let activeCategory = 'all';
-let pendingLink = null;
-
-function filterMods(){
-  let visible = 0;
-  document.querySelectorAll('.mod').forEach(mod=>{
-    const text = mod.innerText.toLowerCase();
-    const chars = mod.dataset.characters.split(' ');
-    const platforms = mod.dataset.platforms.split(' ');
-    const ok = text.includes(search.value.toLowerCase()) &&
-      (activeCategory === 'all' || mod.dataset.category === activeCategory) &&
-      (!character.value || chars.includes(character.value)) &&
-      (!platform.value || platforms.includes(platform.value));
-    mod.hidden = !ok;
-    if(ok) visible++;
-  });
-  noResults.style.display = visible ? 'none' : 'block';
-}
-[search,character,platform].forEach(el=>el.addEventListener('input',filterMods));
-document.querySelectorAll('.category').forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    activeCategory = btn.dataset.category;
-    document.querySelectorAll('.category').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
-    filterMods();
-    document.getElementById('mods').scrollIntoView({behavior:'smooth'});
-  });
-});
-const warning = document.getElementById('warning');
-document.querySelectorAll('.mod a').forEach(link=>{
-  link.addEventListener('click',event=>{
-    const card = link.closest('.mod');
-    if(card.dataset.category === 'suspense'){
-      event.preventDefault();
-      pendingLink = link.href;
-      warning.showModal();
-    }
-  });
-});
-document.getElementById('cancelWarning').addEventListener('click',()=>{
-  pendingLink=null; warning.close();
-});
-document.getElementById('continueWarning').addEventListener('click',()=>{
-  if(pendingLink) window.open(pendingLink,'_blank','noopener');
-  pendingLink=null; warning.close();
-});
-filterMods();
-</script>
-</div>
-
-<!-- POP-UP DE ATUALIZAÇÃO DOKI WORLD -->
-<div class="update-overlay" id="updateOverlay">
-  <div class="update-popup">
-    <h2>🌸 Aviso importante!</h2>
-    <h3>Estamos a atualizar!</h3>
-
-    <p>
-      Estamos a preparar novos mods,
-      personagens e novidades para o DOKI WORLD!
-    </p>
-
-    <p>Obrigado pela tua paciência! 💗</p>
-
-    <button onclick="closeUpdatePopup()">
-      Já entendi! 💗
-    </button>
+  <div class="overlay" id="dokiUpdateOverlay" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+    <div class="popup">
+      <h2 id="popupTitle">🌸 DOKI WORLD 🌸</h2>
+      <h3>Temos novidades!</h3>
+      <p>Estamos a preparar novos mods, personagens e histórias para o clube. Explora a biblioteca e diverte-te!</p>
+      <button id="closePopup">Já entendi! 💗</button>
+    </div>
   </div>
-</div>
 
-<script>
-function closeUpdatePopup() {
-  document.getElementById("updateOverlay").style.display = "none";
-}
-</script>
+  <script>
+    // Para adicionar um mod, duplica um objeto desta lista e preenche os campos.
+    // category: Leve, Suspense ou Pesado.
+    // characters: Monika, Sayori, Natsuki, Yuri ou Todas.
+    const mods = [
+      {
+        title:"Doki Doki Second Draft", category:"Leve", characters:["Todas"],
+        platforms:["PC","Android","Mac","Linux"], emoji:"🌸",
+        description:"Uma história alternativa mais tranquila, com atividades do clube, poemas e percursos para as quatro personagens.",
+        warning:"Conteúdo leve; confirma os avisos na página do criador.",
+        price:"Gratuito — confirmado pelo criador",
+        url:"https://aoi-doki.github.io/ddsd/"
+      },
+      {
+        title:"Just Natsuki", category:"Leve", characters:["Natsuki"],
+        platforms:["PC"], emoji:"🧁",
+        description:"Um projeto focado em passar tempo e conversar com a Natsuki.",
+        warning:"Consulta os requisitos e avisos na página oficial.",
+        price:"Verifica as condições na página oficial",
+        url:"https://github.com/Just-Natsuki-Team/NatsukiModDev"
+      },
+      {
+        title:"Doki Doki Summertime", category:"Leve", characters:["Todas"],
+        platforms:["PC","Android"], emoji:"☀️",
+        description:"Uma aventura de verão com as quatro personagens e escolhas que influenciam a história.",
+        warning:"Confirma a versão e os avisos na página do mod.",
+        price:"Confirma o preço na página de download",
+        url:"https://ddmc.site/pages/mods/standard/dokidokisummertime"
+      },
+      {
+        title:"The Festival", category:"Suspense", characters:["Todas"],
+        platforms:["PC","Mac"], emoji:"🎭",
+        description:"Uma aventura que continua a história do clube e inclui percursos para as quatro Dokis.",
+        warning:"Tem temas dramáticos; consulta a descrição completa antes de jogar.",
+        price:"Confirma o preço na página de download",
+        url:"https://ddmc.site/pages/mods/standard/thefestival"
+      },
+      {
+        title:"Doki Doki Literature Club: The RPG", category:"Pesado", characters:["Todas"],
+        platforms:["PC"], emoji:"🔍",
+        description:"Uma história de investigação em que o clube tenta descobrir a verdade por trás de um mistério.",
+        warning:"Mistério criminal com uma investigação sobre uma morte. Confirma os avisos na página do criador antes de jogar.",
+        price:"Confirma o preço na página de download",
+        url:"https://ddmc.site/pages/mods/standard/dokidokiliteratureclubtherpg"
+      },
+      {
+        title:"The Yuri Parable", category:"Leve", characters:["Yuri"],
+        platforms:["PC","Android"], emoji:"📖",
+        description:"Uma aventura de humor centrada na Yuri.",
+        warning:"Confirma os avisos e a compatibilidade na página do mod.",
+        price:"Confirma o preço na página de download",
+        url:"https://ddmc.site/pages/mods/standard/dokidokitheyuriparable"
+      },
+      {
+        title:"A Date With Yuri", category:"Leve", characters:["Yuri"],
+        platforms:["PC"], emoji:"💜",
+        description:"Uma história curta centrada num encontro com a Yuri.",
+        warning:"Consulta a descrição e os avisos do criador.",
+        price:"Confirma o preço na página de download",
+        url:"https://ddmc.site/pages/mods/standard/adatewithyuriver11"
+      },
+      {
+        title:"Thank You, Yuri", category:"Leve", characters:["Yuri","Sayori"],
+        platforms:["PC"], emoji:"💌",
+        description:"Uma história de amizade entre a Yuri e a Sayori.",
+        warning:"Consulta a descrição e os avisos do criador.",
+        price:"Confirma o preço na página de download",
+        url:"https://ddmc.site/pages/mods/standard/thankyouyuri"
+      }
+    ];
+
+    const grid = document.getElementById("modGrid");
+    const search = document.getElementById("search");
+    const character = document.getElementById("character");
+    const platform = document.getElementById("platform");
+    let activeCategory = "all";
+
+    function renderMods(){
+      const term = search.value.trim().toLowerCase();
+      const chosenCharacter = character.value;
+      const chosenPlatform = platform.value;
+      const filtered = mods.filter(mod => {
+        const matchesText = (mod.title+" "+mod.description+" "+mod.category).toLowerCase().includes(term);
+        const matchesCharacter = chosenCharacter==="all" || (chosenCharacter==="Todas" ? mod.characters.includes("Todas") : (mod.characters.includes(chosenCharacter) || mod.characters.includes("Todas")));
+        const matchesPlatform = chosenPlatform==="all" || mod.platforms.includes(chosenPlatform);
+        const matchesCategory = activeCategory==="all" || mod.category===activeCategory;
+        return matchesText && matchesCharacter && matchesPlatform && matchesCategory;
+      });
+
+      document.getElementById("count").textContent = filtered.length+" mod(s) encontrado(s)";
+      if(!filtered.length){
+        grid.innerHTML = '<div class="empty">🌸 Ainda não temos mods verificados nesta combinação de filtros. Experimenta outra categoria ou personagem!</div>';
+        return;
+      }
+      grid.innerHTML = filtered.map(mod => `
+        <article class="card">
+          <div class="card-top"><span class="emoji">${mod.emoji}</span><span class="tag ${mod.category==="Pesado"?"dark":""}">${mod.category==="Pesado"?"🌑 Conteúdo pesado":mod.category==="Suspense"?"🌙 Suspense":"🌸 Conteúdo leve"}</span></div>
+          <h3>${mod.title}</h3>
+          <p>${mod.description}</p>
+          <div class="meta"><strong>Personagens:</strong> ${mod.characters.join(", ")}<br><strong>Plataformas:</strong> ${mod.platforms.join(", ")}<br><strong>Download:</strong> ${mod.price}<br><strong>Aviso:</strong> ${mod.warning}</div>
+          <a href="${mod.url}" target="_blank" rel="noopener noreferrer">Ver página do mod ↗</a>
+        </article>`).join("");
+    }
+
+    [search,character,platform].forEach(el => el.addEventListener("input",renderMods));
+    document.querySelectorAll(".chip").forEach(button => button.addEventListener("click",()=>{
+      activeCategory=button.dataset.category;
+      document.querySelectorAll(".chip").forEach(b=>b.classList.toggle("active",b===button));
+      renderMods();
+    }));
+
+    const overlay=document.getElementById("dokiUpdateOverlay");
+    document.getElementById("closePopup").addEventListener("click",()=>overlay.style.display="none");
+    renderMods();
+  </script>
 </body>
 </html>
   
