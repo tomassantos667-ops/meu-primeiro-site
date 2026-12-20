@@ -18,7 +18,7 @@
     a{color:inherit}
     header{position:sticky;top:0;z-index:20;background:rgba(255,250,253,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
     .nav{max-width:1120px;margin:auto;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px}
-    .logo{font-weight:900;letter-spacing:1px;color:var(--pink-dark);font-size:1.2rem;text-decoration:none}
+    .logo{display:flex;align-items:center;text-decoration:none}.logo img{display:block;height:55px;width:auto;max-width:210px;object-fit:contain}
     nav{display:flex;gap:16px;flex-wrap:wrap}
     nav a{text-decoration:none;font-size:.94rem;font-weight:700;color:var(--muted)}
     nav a:hover{color:var(--pink-dark)}
@@ -64,9 +64,7 @@
 <body>
   <header>
     <div class="nav">
-      <a href="#inicio">
-  <img src="logo.png" alt="DOKI WORLD" style="height:55px; width:auto;">
-</a>
+      <a class="logo" href="#inicio" aria-label="DOKI WORLD - Início"><img src="./logo.png" alt="DOKI WORLD"></a>
       <nav aria-label="Navegação principal">
         <a href="#inicio">Início</a><a href="#mods">Mods</a><a href="#publicar">Publicar</a>
       </nav>
@@ -103,7 +101,7 @@
       </div>
 
       <div class="chips" id="categories">
-        <button class="chip active" data-category="all">✨ Todos</button>
+        <button class="chip active" data-category="all">✨ Todos os Mods</button>
         <button class="chip" data-category="Leve">🌸 Conteúdo leve</button>
         <button class="chip" data-category="Suspense">🌙 Suspense</button>
         <button class="chip" data-category="Pesado">🌑 Conteúdo pesado</button>
