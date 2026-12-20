@@ -237,11 +237,32 @@ document.getElementById('continueWarning').addEventListener('click',()=>{
 });
 filterMods();
 </script>
-<div class="update-notice">
-  <span>✨ DOKI WORLD — EM ATUALIZAÇÃO ✨</span>
-  <p>Ainda estamos a trabalhar para trazer novos mods,
-  personagens e novidades. Fica atento às próximas atualizações! 💗</p>
 </div>
+
+<!-- POP-UP DE ATUALIZAÇÃO DOKI WORLD -->
+<div class="update-overlay" id="updateOverlay">
+  <div class="update-popup">
+    <h2>🌸 Aviso importante!</h2>
+    <h3>Estamos a atualizar!</h3>
+
+    <p>
+      Estamos a preparar novos mods,
+      personagens e novidades para o DOKI WORLD!
+    </p>
+
+    <p>Obrigado pela tua paciência! 💗</p>
+
+    <button onclick="closeUpdatePopup()">
+      Já entendi! 💗
+    </button>
+  </div>
+</div>
+
+<script>
+function closeUpdatePopup() {
+  document.getElementById("updateOverlay").style.display = "none";
+}
+</script>
 </body>
 </html>
   
